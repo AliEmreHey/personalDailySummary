@@ -1,0 +1,40 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets - NEVER commit. .env holds the X auth_token cookie.
+.env
+.env.*
+!.env.example
+
+# Local data / databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+scweet_state.db
+
+# Scraper outputs
+output/
+outputs/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local Claude Code per-user tool permissions (do not share).
+.claude/settings.local.json
+
+# Internal docs - keep README.md, exclude these specific notes from the repo.
+LLM-summary.md
+docs/failure-modes.md
+docs/failure-fixes.md
+docs/raspberry-pi.md

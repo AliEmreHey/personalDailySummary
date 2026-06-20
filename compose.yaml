@@ -1,0 +1,15 @@
+# tweetscan on a Raspberry Pi (or any Docker host).
+# Run-to-completion: `docker compose run --rm pipeline` executes fetch->score->digest.
+# Cron triggers that command on a schedule (see docs/raspberry-pi.md).
+services:
+  pipeline:
+    build: .
+    image: tweetscan:local
+    env_file: .env            # AUTH_TOKEN, DEEPSEEK_API_KEY, TELEGRAM_* (never committed)
+    environment:
+      # Set to your timezone so the digest header timestamp is local, not UTC.
+      TZ: Europe/Istanbul
+      # On a headless host the CLI scorers cannot log in - use the API provider.
+      SCORE_PROVIDER: deepseek
+    volumes:
+      - ./data:/app/data      # persist tweetscan.db + scweet_state.db across runs

@@ -1,0 +1,30 @@
+[project]
+name = "tweetscan"
+version = "0.1.0"
+description = "Scrape X/Twitter accounts, score tweets with an LLM, deliver Telegram digests."
+readme = "README.md"
+authors = []
+# Scweet (the scraping dep, added in Phase 1) is tested on Python 3.9-3.12.
+# Cap below 3.13 so we stay on a supported interpreter.
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx>=0.28.1",
+    "openai>=2.41.0",
+    "pydantic-settings>=2.14.1",
+    "scweet>=5.3",
+]
+
+[project.scripts]
+tweetscan = "tweetscan.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build>=0.9.25,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]

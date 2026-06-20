@@ -1,0 +1,13 @@
+# Normalize line endings in the repo to LF.
+* text=auto
+
+# Files that MUST be LF or they break on Linux (the Pi) - even when checked out
+# on Windows. A CRLF shebang/script fails with "cannot execute" / "set: -\r".
+*.sh         text eol=lf
+Dockerfile   text eol=lf
+*.yaml       text eol=lf
+*.yml        text eol=lf
+.dockerignore text eol=lf
+
+# Windows-only scripts keep CRLF.
+*.ps1        text eol=crlf
